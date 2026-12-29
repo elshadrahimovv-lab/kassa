@@ -208,42 +208,54 @@ form{display:flex;flex-direction:column;gap:14px}
 .calc{min-height:18px;font-weight:500;color:var(--muted);margin-top:-6px}
 #app .row{transition:transform .18s ease}
 #app .row.swiping{transition:none}
-/* home */
-.hm-top{display:flex;justify-content:space-between;align-items:center;padding-block:2px 6px}
-.hm-brand{font-size:15px;font-weight:600;color:var(--muted)}
-.hm-hero{padding-block:22px 22px}
-.hm-lbl{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
-.hm-bal{display:block;width:100%;text-align:left;font-size:80px;line-height:1.05;font-weight:700;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;margin-top:6px;color:var(--fg);font-variant-numeric:tabular-nums}
+/* home: 8 px grid. Gutter 24 (body 16 + 8). Gaps only 8 / 16 / 24 / 32 / 48. Every tap target at least 48 tall. */
+.hm{padding-inline:8px}
+.hm button{min-height:48px}
+.hm-top{display:flex;justify-content:space-between;align-items:center;height:48px;margin-top:8px}
+.hm-brand{font-size:15px;line-height:24px;font-weight:600;color:var(--muted)}
+.hm-top .avatar{width:48px;height:48px;background:none;color:var(--muted)}
+.hm-hero{margin-top:16px}
+.hm-lbl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:24px;color:var(--muted)}
+.hm-lbl .eye{width:48px;height:48px}
+.hm-bal{display:block;width:100%;text-align:left;font-size:80px;line-height:1.1;font-weight:700;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;color:var(--fg);font-variant-numeric:tabular-nums}
 .hm-bal .dec{font-size:.42em;font-weight:600;letter-spacing:-.01em}
-.hm-top .avatar{background:none;color:var(--muted)}
-.hm-sub{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
-.hm-sub span{color:var(--fg)}
-.hm-accs{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px}
-.hm-accs button{font-size:14px;color:var(--muted);padding:2px 0}
-.hm-accs button span{color:var(--fg)}
-.hm-main{display:block;width:100%;height:54px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:600}
-.hm-acts{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
-.hm-acts button{flex:1;padding:12px 4px;font-size:15px;color:var(--accent)}
-.hm .sample,.hm .notice{background:none;border:1px solid var(--line);margin:16px 0 0}
-.hm-sec{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-.hm-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.hm-k{font-size:14px;color:var(--muted)}
-.hm-link{font-size:14px;color:var(--accent)}
-.hm-mid{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-top:6px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
-.hm-line{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
-.hm-line b{color:var(--fg);font-weight:500;white-space:nowrap}
-.hm-alert{font-size:14px;line-height:1.4;margin-top:8px}
-.hm .row{padding:11px 0}
-.hm .row .t{font-weight:400;font-size:15px}
-.hm .row .a{font-weight:500;font-size:15px}
-.hm .smart{margin-top:0}
-.hm .smart input{background:none;border:1px solid var(--line)}
-.hm .smart button{background:none;color:var(--accent);padding:0 6px;font-weight:600}
-.hm .smart-prev{min-height:0;margin-top:6px}
+.hm-sub{width:100%;align-items:center;text-align:left;margin-top:8px}
+.hm-accs{display:grid;margin-top:8px}
+.hm-accs .hm-kv{width:100%;align-items:center;text-align:left}
+.hm-tr{justify-self:start;font-size:14px;line-height:24px;color:var(--accent)}
+.hm-main{display:block;width:100%;height:56px;margin-top:24px;border-radius:16px;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:600}
+.hm-acts{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:8px}
+.hm-acts button{font-size:15px;line-height:24px;color:var(--accent)}
+.hm .sample,.hm .notice{display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;border-radius:0;padding:0;margin:16px 0 0;font-size:14px;line-height:24px}
+.hm .notice>div:first-child{min-width:0}
+.hm .notice b{font-size:15px;line-height:24px;font-weight:500}
+.hm .notice .acts{gap:16px}
+.hm .sample button,.hm .notice .acts button{font-size:14px}
+.hm-sec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.hm-row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
+.hm-k{font-size:14px;line-height:24px;color:var(--muted);min-width:0}
+.hm-link{display:inline-flex;align-items:center;flex:none;font-size:14px;line-height:24px;color:var(--accent)}
+.hm-mid{font-size:34px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.hm-kvs{display:grid;row-gap:8px;margin-top:16px}
+.hm-kv{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:14px;line-height:24px;color:var(--muted)}
+.hm-kv>span{min-width:0}
+.hm-kv b{flex:none;color:var(--fg);font-weight:500;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.hm-note{font-size:14px;line-height:24px;color:var(--muted);margin-top:8px}
+.hm-alert{font-size:14px;line-height:24px;margin-top:8px}
+.hm .row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0}
+.hm .row .mid{min-width:0}
+.hm .row .t{font-weight:400;font-size:15px;line-height:24px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.hm .row .s{margin-top:0;font-size:13px;line-height:16px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.hm .row .a{flex:none;font-weight:500;font-size:15px;line-height:24px;text-align:right;font-variant-numeric:tabular-nums}
+.hm .smart{display:flex;gap:8px;margin-top:0}
+.hm .smart input{height:48px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:16px}
+.hm .smart button{background:none;color:var(--accent);padding:0 8px;font-weight:600}
+.hm .smart-prev{min-height:0;margin-top:8px;padding:0;font-size:14px;line-height:24px}
 .hm .smart-prev:empty{display:none}
-.hm .presets{margin-top:12px}
-.hm .presets button{background:none;border:1px solid var(--line);font-size:14px;padding:8px 12px}
+.hm .presets{display:flex;gap:8px;margin:16px -24px 0;padding:0 24px;overflow-x:auto}
+.hm .presets button{flex:none;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:24px;font-size:14px;line-height:24px;padding:0 16px}
 .hm .presets button span{color:var(--muted)}
+.hm .empty{padding:16px 0;text-align:left;font-size:14px;line-height:24px}
 .search{width:100%;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:11px 14px;font-size:16px;color:var(--fg);outline:0}
 .search:focus{border-color:var(--accent)}
 .chart{width:100%;height:auto;display:block}
@@ -612,7 +624,7 @@ function home(){
   const T=totals(),P=period(0),ti=sum(monthTx('in',0)),to=sum(monthTx('out',0)),dd=dayDiff(TODAY,P.from)+1,P1=period(-1).from,upTo=k=>monthTx(k,-1).filter(t=>dayDiff(t.date,P1)<dd),li=sum(upTo('in')),lo=sum(upTo('out'));
   const al=alerts(),f=feed().slice(0,5),keys=quickKeys(),mainKey=keys.includes('out')?'out':keys[0],main=quickDef(mainKey),rest=keys.filter(k=>k!==mainKey).map(quickDef).filter(Boolean);
   const o=!S.sample&&S.tx.length?outlook():null,y=off(-1),ys=S.tx.filter(t=>t.kind==='out'&&!t.adj&&t.date===y),st=streaks()[0],up=upcoming(off(30)).slice(0,4);
-  const line=(k,v)=>`<span>${k} <b class="num pv">${v}</b></span>`;
+  const kv=(k,v)=>`<div class="hm-kv"><span>${k}</span><b class="num pv">${v}</b></div>`;
   const row=x=>`<button class="row" data-act="${x.act}"><span class="mid"><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s)} · ${dLabel(x.date)}</div></span><span class="a num pv">${fmt(x.amt,true)}</span></button>`;
   const urow=x=>`<button class="row" data-act="${x.act}"><span class="mid"><div class="t">${esc(x.name)}</div><div class="s" ${x.late?'style="color:var(--expense)"':''}>${dLabel(x.date)} · ${esc(x.sub)}</div></span><span class="a num pv">${fmt(x.kind==='in'?x.amt:-x.amt,true)}</span></button>`;
   return `<div class="hm">
@@ -620,8 +632,8 @@ function home(){
   <section class="hm-hero">
     <div class="hm-lbl">İstifadə edilə bilən balans<button class="eye" data-act="hide" aria-label="${hidden()?'Balansı göstər':'Balansı gizlət'}">${svg(hidden()?'eyeoff':'eye')}</button></div>
     <button class="hm-bal num pv fit" data-act="balance" aria-label="Balansı düzəlt">${bigAmt(T.bal)}</button>
-    <button class="hm-sub" data-act="tab:save">Ehtiyatda <span class="num pv">${fmt(T.saved)}</span></button>
-    ${accounts().length?`<div class="hm-accs">${accounts().map(a=>`<button data-act="acc:${a.id}">${esc(a.name)} <span class="num pv">${fmt(accBal(a.id))}</span></button>`).join('')}<button data-act="transfer">Köçürmə</button></div>`:''}
+    <button class="hm-kv hm-sub" data-act="tab:save"><span>Ehtiyatda</span><b class="num pv">${fmt(T.saved)}</b></button>
+    ${accounts().length?`<div class="hm-accs">${accounts().map(a=>`<button class="hm-kv" data-act="acc:${a.id}"><span>${esc(a.name)}</span><b class="num pv">${fmt(accBal(a.id))}</b></button>`).join('')}<button class="hm-tr" data-act="transfer">Köçürmə</button></div>`:''}
   </section>
   <button class="hm-main" data-act="${main.act}">${mainKey==='out'?'Xərc əlavə et':esc(main.l)}</button>
   ${rest.length?`<div class="hm-acts">${rest.map(q=>`<button data-act="${q.act}">${esc(q.l)}</button>`).join('')}</div>`:''}
@@ -629,11 +641,10 @@ function home(){
   <section class="hm-sec">
     <div class="hm-row"><span class="hm-k">Bu ay xərc · ${P.label}</span><button class="hm-link" data-act="report">Hesabat</button></div>
     <div class="hm-mid num pv fit">${fmt(-to)}</div>
-    <div class="hm-line">${line('Gəlir',fmt(ti,true))}</div>
-    <div class="hm-line">${line(`Bu ay, ${dd} gün:`,fmt(ti-to,true))}${line(`Keçən ay, ilk ${dd} gün:`,fmt(li-lo,true))}</div>
-    ${o?`<div class="hm-line">${line('Bu gün xərcləyə bilərsən:',fmt(o.safe))}<span>${o.left} gün qalıb</span></div>
-    <div class="hm-line">${line('Dövrün sonunda:','≈ '+fmt(Math.round(o.forecast)))}<span>gündə ~<span class="num pv">${fmt(Math.round(o.avg))}</span> xərclə</span></div>`:''}
-    ${ys.length||st?`<div class="hm-line">${ys.length?`<span>Dünən: ${ys.length} xərc · <b class="num pv">${fmt(sum(ys))}</b></span>`:''}${st?`<span>${st.d} gündür ${esc(cat('out',st.c).n)} xərci yoxdur</span>`:''}</div>`:''}
+    <div class="hm-kvs">${kv('Gəlir',fmt(ti,true))}${kv(`Bu ay, ${dd} gün`,fmt(ti-to,true))}${kv(`Keçən ay, ilk ${dd} gün`,fmt(li-lo,true))}</div>
+    ${o?`<div class="hm-kvs">${kv(`Bu gün xərcləyə bilərsən · ${o.left} gün qalıb`,fmt(o.safe))}${kv('Dövrün sonunda','≈ '+fmt(o.forecast))}${kv('Gündə orta xərc',fmt(o.avg))}</div>`:''}
+    ${ys.length?`<div class="hm-kvs">${kv(`Dünən: ${ys.length} xərc`,fmt(sum(ys)))}</div>`:''}
+    ${st?`<div class="hm-note">${st.d} gündür ${esc(cat('out',st.c).n)} xərci yoxdur</div>`:''}
   </section>
   <section class="hm-sec">
     <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="Sürətli yaz: taksi 5" enterkeyhint="done" aria-label="Sürətli yazmaq"><button>Əlavə et</button></form>

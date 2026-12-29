@@ -199,6 +199,7 @@ form{display:flex;flex-direction:column;gap:14px}
 .smart input{flex:1;min-width:0;background:var(--surface);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;font-size:16px;color:var(--fg);outline:0}
 .smart input:focus{border-color:var(--accent)}
 .smart button{flex:none;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+@media (max-width:380px){.smart{gap:6px}.smart input{padding:12px 10px}.smart button:not(.mic){padding:0 12px}.smart .mic{width:48px}}
 .smart-prev{font-size:14px;color:var(--muted);margin-top:8px;min-height:20px;padding-left:4px}
 .smart-prev b{color:var(--fg);font-weight:600}
 .presets{display:flex;gap:8px;overflow-x:auto;margin:14px calc(-1*max(16px, env(safe-area-inset-left, 0px))) 0;padding:0 max(16px, env(safe-area-inset-left, 0px)) 2px;scrollbar-width:none}

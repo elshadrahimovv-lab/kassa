@@ -20,17 +20,18 @@
   --bg:#f2f2f7; --surface:#ffffff; --surface-2:#ececf1; --line:#e3e3e8;
   --fg:#000000; --muted:#6c6c70; --accent:#5856d6; --accent-ink:#ffffff; --status:#5856d6;
   --income:#248a3d; --expense:#d70015; --debt:#c93400; --save:#0071a4;
+  --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.86); --glass-brd:rgba(255,255,255,.75); --hair:rgba(60,60,67,.12); --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
   --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e; --line:#38383a;
   --fg:#ffffff; --muted:#98989f; --accent:#5e5ce6; --accent-ink:#ffffff; --status:#000000;
-  --income:#30d158; --expense:#ff453a; --debt:#ff9f0a; --save:#64d2ff; color-scheme:dark}}
+  --income:#30d158; --expense:#ff453a; --debt:#ff9f0a; --save:#64d2ff; --glass:rgba(28,28,30,.62); --glass-strong:rgba(28,28,30,.86); --glass-brd:rgba(255,255,255,.09); --hair:rgba(255,255,255,.1); --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e; --line:#38383a;
   --fg:#ffffff; --muted:#98989f; --accent:#5e5ce6; --accent-ink:#ffffff; --status:#000000;
-  --income:#30d158; --expense:#ff453a; --debt:#ff9f0a; --save:#64d2ff; color-scheme:dark}
+  --income:#30d158; --expense:#ff453a; --debt:#ff9f0a; --save:#64d2ff; --glass:rgba(28,28,30,.62); --glass-strong:rgba(28,28,30,.86); --glass-brd:rgba(255,255,255,.09); --hair:rgba(255,255,255,.1); --shadow:none; color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 body{margin:0;overscroll-behavior-y:none}
@@ -44,12 +45,12 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .num{font-variant-numeric:tabular-nums}
-#app{max-width:480px;margin:0 auto;padding-block:12px 120px}
+#app{max-width:480px;margin:0 auto;padding-block:12px 150px}
 .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:6px 14px}
 .brand{font-weight:700;font-size:28px;letter-spacing:-.02em}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--fg)}
 .avatar svg{width:22px;height:22px}
-h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:32px;font-weight:700;letter-spacing:-.025em;margin:0}
 h2{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:26px 0 10px}
 #sheet h2{font-size:15px;color:var(--muted);font-weight:600;margin:20px 0 6px}
 .sample{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted);margin-bottom:14px}
@@ -60,9 +61,9 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:2
 .hero .sub{margin-top:8px;display:inline-flex;gap:6px;align-items:center;background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--save)}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-block:6px 6px}
 .quick button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--fg)}
-.quick .ic{width:56px;height:56px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.quick .ic{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .15s}
 .quick svg{width:24px;height:24px}
-.card{background:var(--surface);border-radius:16px;padding:16px}
+.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 .stack{display:flex;flex-direction:column;gap:10px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .split>div{min-width:0}
@@ -109,7 +110,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:2
 .lim .top2 b{font-weight:700}
 .lim .top2 span{color:var(--muted)}
 .daylbl{font-size:13px;color:var(--muted);font-weight:700;margin:18px 0 2px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:14px;padding:4px;margin-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb, var(--fg) 7%, transparent);border-radius:12px;padding:3px;margin-top:14px}
 .seg button{padding:10px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--fg)}
 .seg3{grid-template-columns:repeat(3,1fr);background:var(--bg)}
@@ -128,25 +129,26 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:2
 .empty{color:var(--muted);text-align:center;padding:28px 12px;font-size:14px;line-height:1.5}
 details.closed summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:14px;padding:6px 0;list-style:none}
 details.closed summary::-webkit-details-marker{display:none}
-/* bottom nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
-  padding:6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px))}
-nav .in2{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600;color:var(--muted)}
-nav svg{width:24px;height:24px}
-nav button[aria-current="page"]{color:var(--fg)}
+/* bottom nav: floating glass capsule */
+nav{position:fixed;z-index:20;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width:456px;margin:0 auto;padding:6px;border-radius:30px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-brd);box-shadow:0 10px 30px rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.35) inset}
+nav .in2{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;border-radius:24px;font-size:10.5px;font-weight:600;color:var(--muted);transition:background .25s,color .25s,transform .15s}
+nav svg{width:23px;height:23px}
+nav button[aria-current="page"]{color:var(--accent);background:color-mix(in srgb, var(--accent) 13%, transparent)}
 nav button[aria-current="page"] svg{color:var(--accent)}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.fab{position:fixed;z-index:19;right:max(20px, calc((100vw - 480px)/2 + 20px));bottom:calc(84px + env(safe-area-inset-bottom, 0px));
-  height:54px;padding:0 20px 0 16px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fab{position:fixed;z-index:19;right:max(20px, calc((100vw - 480px)/2 + 20px));bottom:calc(92px + env(safe-area-inset-bottom, 0px));
+  height:54px;padding:0 20px 0 16px;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb, var(--accent) 82%, white),var(--accent));color:var(--accent-ink);font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 10px 24px color-mix(in srgb, var(--accent) 38%, transparent),0 1px 0 rgba(255,255,255,.35) inset;transition:transform .15s}
 .fab svg{width:22px;height:22px;stroke-width:2.6}
 /* sheet */
-#scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s}
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
 #scrim.open{opacity:1}
-#sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:90%;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;
-  padding:8px max(18px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));transform:translateY(100%);transition:transform .25s ease}
+#sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:90%;overflow:auto;background:var(--glass-strong);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-brd);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.12);
+  padding:8px max(18px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));transform:translateY(100%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
 #sheet.open{transform:none}
-.grab{width:40px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 14px}
+.grab{width:36px;height:5px;border-radius:99px;background:var(--hair);margin:4px auto 14px}
 #sheet h3{margin:0 0 14px;font-size:20px;font-weight:700}
 form{display:flex;flex-direction:column;gap:14px}
 .amount{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--line);padding-bottom:6px}
@@ -156,7 +158,8 @@ form{display:flex;flex-direction:column;gap:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip span{display:inline-block;padding:8px 12px;border-radius:99px;background:var(--surface-2);font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid transparent}
-.chip input:checked+span{border-color:var(--accent);color:var(--accent)}
+.chip input:checked+span{border-color:transparent;color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, var(--surface))}
+.chip span{transition:background .2s,color .2s,transform .15s}
 .chip-add{padding:8px 12px;border-radius:99px;border:1.5px dashed var(--line);color:var(--accent);font-weight:700;font-size:14px}
 .newcat{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:16px;padding:14px}
 .chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
@@ -171,12 +174,12 @@ form{display:flex;flex-direction:column;gap:14px}
 .toggle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
 .toggle input{width:20px;height:20px;accent-color:var(--accent)}
 .btn{height:52px;border-radius:14px;font-weight:700;font-size:16px;background:var(--surface-2)}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb, var(--accent) 85%, white),var(--accent));color:var(--accent-ink);box-shadow:0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent),0 1px 0 rgba(255,255,255,.3) inset}
 .btn.danger{background:none;color:var(--expense);height:44px;font-size:14px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0}
 .stat span{color:var(--muted)}
-.toast{position:fixed;z-index:60;left:50%;bottom:calc(150px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(150px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:color-mix(in srgb, var(--fg) 82%, transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1);pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px}
 .toast.act button{background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
@@ -208,6 +211,21 @@ form{display:flex;flex-direction:column;gap:14px}
 .calc{min-height:18px;font-weight:500;color:var(--muted);margin-top:-6px}
 #app .row{transition:transform .18s ease}
 #app .row.swiping{transition:none}
+/* glass title bar that appears once the page is scrolled */
+#topbar{position:fixed;z-index:25;top:0;left:0;right:0;padding:env(safe-area-inset-top,0px) 16px 0;height:calc(48px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:center;
+  background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--hair);
+  opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.32,.72,0,1)}
+#topbar.show{opacity:1;transform:none}
+#tbTitle{font-size:17px;font-weight:600;letter-spacing:-.01em}
+/* pressed states */
+button{transition:transform .15s ease,opacity .15s ease}
+button:active:not(:disabled){transform:scale(.97)}
+nav button:active,.quick button:active .ic{transform:scale(.92)}
+.row:active,.lim:active{transform:none;opacity:.6}
+/* screen change */
+#app.enter{animation:enter .35s cubic-bezier(.32,.72,0,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#app.enter{animation:none}#topbar,button,nav button,.toast{transition:none}button:active:not(:disabled){transform:none}}
 .search{width:100%;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:11px 14px;font-size:16px;color:var(--fg);outline:0}
 .search:focus{border-color:var(--accent)}
 .chart{width:100%;height:auto;display:block}
@@ -229,6 +247,7 @@ form{display:flex;flex-direction:column;gap:14px}
 <body>
 
 <div id="app"></div>
+<div id="topbar" aria-hidden="true"><span id="tbTitle"></span></div>
 <button class="fab" id="fab" hidden></button>
 <nav aria-label="Bölmələr"><div class="in2" id="nav"></div></nav>
 <div id="scrim" hidden data-act="close"></div>
@@ -393,6 +412,7 @@ function outlook(){
   if(el<5){const L=period(-1),len=dayDiff(L.to,L.from)+1,lv=sum(monthTx('out',-1).filter(isVar))/len;if(lv)avg=lv}
   const free=T.bal+pin-pout;let safe=Math.max(0,free)/left;
   if(S.limits.total){const spent=sum(monthTx('out',0));safe=Math.min(safe,Math.max(0,S.limits.total-spent)/left)}
+  if(S.limits.week){const w=weekInfo();safe=Math.min(safe,Math.max(0,S.limits.week-w.used)/w.left)}
   return {safe,left,forecast:free-avg*(left-1),avg}}
 function unlinkTx(t){
   if(t.debtFlow){const d=S.debts.find(x=>x.id===t.debtFlow);if(d)d.ops.forEach(o=>{if(o.txId===t.id)delete o.txId})}
@@ -404,14 +424,18 @@ function unlinkTx(t){
 function roundUp(t){if(!S.roundup||!S.roundup.on||t.kind!=='out'||t.adj)return;const j=S.jars.find(x=>x.id===S.roundup.jar);if(!j)return;
   const d=Math.round((Math.ceil(t.amt)-t.amt)*100)/100;if(d>0)j.ops.push({amt:d,date:t.date,txId:t.id,round:true})}
 const sum=a=>a.reduce((s,t)=>s+t.amt,0);
+function weekInfo(){const dow=(NOW.getDay()+6)%7,from=off(-dow),to=off(6-dow),a=parse(from),b=parse(to);
+  const used=sum(S.tx.filter(t=>t.kind==='out'&&!t.adj&&t.date>=from&&t.date<=to));
+  return {from,to,used,left:dayDiff(to,TODAY)+1,label:`${a.getDate()} ${MS[a.getMonth()]} – ${b.getDate()} ${MS[b.getMonth()]}`}}
 function limitRows(){
   const spent=monthTx('out',0);const rows=[];
+  if(S.limits.week){const w=weekInfo();rows.push({k:'week',lim:S.limits.week,used:w.used,p:w.used/S.limits.week,name:'Həftəlik ümumi',ic:'🗓️'})}
   Object.entries(S.limits).forEach(([k,lim])=>{
-    if(!lim)return;
+    if(!lim||k==='week')return;
     const used=k==='total'?sum(spent):sum(spent.filter(t=>t.cat===k));
     rows.push({k,lim,used,p:used/lim,name:k==='total'?'Ümumi aylıq':cat('out',k).n,ic:k==='total'?'Σ':cat('out',k).ic});
   });
-  return rows.sort((a,b)=>(a.k==='total'?-1:b.k==='total'?1:b.p-a.p));
+  const ord=k=>k==='week'?0:k==='total'?1:2;return rows.sort((a,b)=>ord(a.k)-ord(b.k)||b.p-a.p);
 }
 const levelColor=p=>p>=1?'var(--expense)':p>=.8?'var(--debt)':'var(--income)';
 
@@ -447,6 +471,11 @@ function notices(){
   return h;
 }
 const hidden=()=>document.documentElement.classList.contains('priv');
+function weekCard(){const L=S.limits.week;if(!L)return '';const w=weekInfo(),p=w.used/L,over=p>=1;
+  return `<div class="sec"><div class="headrow"><h2>Bu həftə</h2><button class="linkbtn" data-act="limit:week">Dəyiş</button></div>
+  <div class="card"><div class="split"><div><div class="k">Xərclənib</div><div class="v num pv">${fmt(w.used)}</div></div><div><div class="k">${over?'Limit keçilib':'Qalıb'}</div><div class="v num pv ${over?'out':''}">${fmt(Math.abs(L-w.used))}</div></div></div>
+  <div class="track" style="margin-top:14px"><div class="fill" style="width:${Math.min(p,1)*100}%;background:${levelColor(p)}"></div></div>
+  <div class="k" style="font-weight:400;margin-top:10px">Limit <span class="num pv">${fmt(L)}</span> · ${w.label} · ${w.left} gün qalıb</div></div></div>`}
 function outlookCard(){if(S.sample||!S.tx.length)return '';const o=outlook();
   return `<div class="card split" style="margin-top:18px"><div><div class="k">Bu gün xərcləyə bilərsən</div><div class="v num pv">${fmt(o.safe)}</div><div class="k" style="font-weight:400;margin-top:4px">${o.left} gün qalıb</div></div>
   <div><div class="k">Dövrün sonunda</div><div class="v num pv ${o.forecast<0?'out':''}">≈ ${fmt(Math.round(o.forecast))}</div><div class="k" style="font-weight:400;margin-top:4px">gündə ~${fmt(Math.round(o.avg))} xərclə</div></div></div>${dayLine()}`}
@@ -513,7 +542,7 @@ const SMART_HINT='Məs: “taksi 5”, “bravo 23,5”, “maaş 1500”. Klavi
 /* home quick buttons (user can choose 4) */
 const QUICK_BASE={in:{l:'Gəlir',act:'add:in',cls:'in',ic:svg('in')},out:{l:'Xərc',act:'add:out',cls:'out',ic:svg('out')},debt:{l:'Borc',act:'add:debt',cls:'dbt',ic:svg('debt')},jarquick:{l:'Ehtiyata qoy',act:'add:jarquick',cls:'sav',ic:svg('save')},balance:{l:'Balans',act:'balance',cls:'in',ic:svg('scale')}};
 function quickDef(k){if(QUICK_BASE[k])return QUICK_BASE[k];
-  if(k.startsWith('p:')){const p=S.presets.find(x=>x.id===k.slice(2));if(!p)return null;const c=cat(p.kind,p.cat);return {l:p.note||c.n,act:'preset:'+p.id,cls:'',ic:`<span style="font-size:24px">${c.ic}</span>`}}return null}
+  if(k.startsWith('p:')&&false){const p=S.presets.find(x=>x.id===k.slice(2));if(!p)return null;const c=cat(p.kind,p.cat);return {l:p.note||c.n,act:'preset:'+p.id,cls:'',ic:`<span style="font-size:24px">${c.ic}</span>`}}return null}
 const quickKeys=()=>{const q=(S.quick||['in','out','debt','jarquick']).filter(k=>quickDef(k));return q.length?q:['in','out','debt','jarquick']};
 /* words → category: what the user wrote before, then category names, then common words */
 const norm=s=>String(s||'').toLocaleLowerCase('az').replace(/[^\p{L}\p{N}\s]/gu,' ').trim();
@@ -566,7 +595,7 @@ function presetList(){
   open(`<h3>Sürətli düymələr</h3><div>${S.presets.map(p=>{const c=cat(p.kind,p.cat);return `<button class="row" data-act="editpreset:${p.id}"><span class="tile" style="${tint(c.c)}">${c.ic}</span><span class="mid"><div class="t">${esc(p.note||c.n)}</div><div class="s">${esc(c.n)}</div></span><span class="a num">${fmt(-p.amt)}</span></button>`}).join('')||'<div class="empty">Hələ sürətli düymə yoxdur.</div>'}</div>
   <button class="btn primary" style="width:100%;margin-top:12px" data-act="newpreset">＋ Yeni düymə</button>`)}
 function quickForm(){
-  const opts=[...Object.keys(QUICK_BASE),...S.presets.map(p=>'p:'+p.id)],cur=quickKeys();
+  const opts=Object.keys(QUICK_BASE),cur=quickKeys();
   open(`<h3>Ana səhifə düymələri</h3><div class="k" style="font-weight:400">4 düymə seç.</div><form data-form="quick"><div>${opts.map(k=>{const q=quickDef(k);return `<label class="row pick"><input type="checkbox" name="qk" value="${k}" ${cur.includes(k)?'checked':''}><span class="tile ${q.cls}">${q.ic.replace('font-size:24px','font-size:19px')}</span><span class="mid"><div class="t">${esc(q.l)}</div></span></label>`}).join('')}</div>
   <button class="btn primary">Yadda saxla</button></form>`);
   body.querySelector('form').addEventListener('change',e=>{if(body.querySelectorAll('input[name=qk]:checked').length>4){e.target.checked=false;toast('Ən çox 4 düymə')}})}
@@ -578,10 +607,10 @@ function home(){
   ${S.sample&&sampleFind().count?`<div class="sample"><span>Nümunə məlumatlar var</span><button data-act="samples">Nümunələri sil</button></div>`:''}${notices()}
   <section class="hero"><div class="lbl">İstifadə edilə bilən balans<button class="eye" data-act="hide" aria-label="${hidden()?'Balansı göstər':'Balansı gizlət'}">${svg(hidden()?'eyeoff':'eye')}</button></div><button class="big num pv" data-act="balance" aria-label="Balansı düzəlt">${fmt(T.bal)}</button>
     <button class="sub num" data-act="tab:save">+ Ehtiyatda: <span class="pv">${fmt(T.saved)}</span></button></section>${accRow()}
-  <div class="quick">${quickKeys().map(k=>{const q=quickDef(k);return q?`<button data-act="${q.act}"><span class="ic ${q.cls}">${q.ic}</span>${esc(q.l)}</button>`:''}).join('')}</div>
+  <div class="quick" style="grid-template-columns:repeat(${quickKeys().length},1fr)">${quickKeys().map(k=>{const q=quickDef(k);return q?`<button data-act="${q.act}"><span class="ic ${q.cls}">${q.ic}</span>${esc(q.l)}</button>`:''}).join('')}</div>
   <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="Yaz və ya de: siqaret 6" enterkeyhint="done" aria-label="Sürətli yazmaq"><button>Əlavə et</button></form>
   <div class="smart-prev" id="smartPrev">${SMART_HINT}</div>
-  <div class="presets">${S.presets.map(p=>{const c=cat(p.kind,p.cat);return `<button data-act="preset:${p.id}">${c.ic} ${esc(p.note||c.n)} <span class="num" style="color:var(--muted)">${fmt(p.amt)}</span></button>`}).join('')}<button class="add" data-act="newpreset">＋ Sürətli düymə</button></div>
+  ${weekCard()}
   ${outlookCard()}
   <div class="sec"><div class="headrow"><h2>Bu ay · ${period(0).label}</h2><button class="linkbtn" data-act="report">Hesabat</button></div>
   <div class="card"><div class="split"><div><div class="k">Gəlir</div><div class="v in num pv">${fmt(ti,true)}</div></div><div><div class="k">Xərc</div><div class="v out num pv">${fmt(-to)}</div></div></div>
@@ -665,7 +694,8 @@ function savings(){
 const TABS=[['home','Əsas','home'],['in','Gəlir','in'],['out','Xərc','out'],['debt','Borclar','debt'],['save','Ehtiyat','save']];
 const FAB={in:['add:in','Gəlir'],out:['add:out','Xərc'],debt:['add:debt','Borc'],save:['add:jar','Qutu']};
 function render(){
-  const app=document.getElementById('app');
+  const app=document.getElementById('app');if(render.last!==tab){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=tab}
+  document.getElementById('tbTitle').textContent={home:'Kassa',in:'Gəlirlər',out:'Xərclər',debt:'Borclar',save:'Ehtiyat',report:'Hesabat'}[tab]||'Kassa';
   app.innerHTML=tab==='report'?report():tab==='home'?home():tab==='in'?listScreen('in'):tab==='out'?listScreen('out'):tab==='debt'?debts():savings();
   document.getElementById('nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab:${k}" ${tab===k?'aria-current="page"':''}>${svg(i)}${l}</button>`).join('');
   const fab=document.getElementById('fab');
@@ -738,7 +768,7 @@ function txDetail(id){
   ${tm?`<div class="card" style="background:var(--surface-2);margin-bottom:12px;padding:12px 14px"><div class="stat"><span>Hər ay təkrarlanır</span><b class="num">${fmt(tm.recurAmt??tm.amt)}</b></div><div class="stat"><span>Ayın günü</span><b>${parse(tm.date).getDate()}</b></div>
   <div class="btns" style="margin-top:8px"><button class="btn" style="background:var(--surface);height:44px;font-size:15px" data-act="recamt:${tm.id}">Məbləği dəyiş</button><button class="btn" style="background:var(--surface);height:44px;font-size:15px;color:var(--expense)" data-act="stoprecur:${tm.id}">Dayandır</button></div></div>`:''}
   ${t.adj?'':`<button class="btn primary" style="width:100%;margin-bottom:8px" data-act="edittx:${t.id}">Düzəlt</button>
-  <div class="btns" style="margin-bottom:8px"><button class="btn" style="height:44px;font-size:15px" data-act="again:${t.id}">Bu gün yenə əlavə et</button><button class="btn" style="height:44px;font-size:15px" data-act="mkpreset:${t.id}">Sürətli düymə et</button></div>`}
+  <button class="btn" style="width:100%;margin-bottom:8px" data-act="again:${t.id}">Bu gün yenə əlavə et</button>`}
   ${t.adj?'':`<div id="photoBox" style="margin-bottom:8px"></div>`}
   <button class="btn danger" style="width:100%" data-act="dodeltx:${t.id}">Bu qeydi sil</button>`);
   if(!t.adj)drawPhoto(t);
@@ -803,9 +833,9 @@ function jarQuick(){
   open(`<h3>Ehtiyata qoy</h3><form data-form="jarquick">${amountField()}${chips('jar',S.jars.map(j=>({id:j.id,ic:j.ic,n:j.name})))}<div class="k" style="font-weight:500">Bu məbləğ istifadə edilə bilən balansdan avtomatik çıxılacaq. Xərc kimi ayrıca yazmağa ehtiyac yoxdur.</div><button class="btn primary">Qoy</button></form>`);
 }
 function limitForm(pre){
-  const list=[{id:'total',ic:'Σ',n:'Ümumi aylıq'},...allCats('out')];
-  open(`<h3>Aylıq limit</h3><form data-form="limit">${chips('cat',list,pre||'total')}${amountField()}
-  <div class="k" style="font-weight:500">Limiti silmək üçün 0 yaz. 80%-ə çatanda və limit keçiləndə Ana səhifədə xəbərdarlıq görünəcək.</div>
+  const list=[{id:'week',ic:'🗓️',n:'Həftəlik ümumi'},{id:'total',ic:'Σ',n:'Aylıq ümumi'},...allCats('out')];
+  open(`<h3>Limit</h3><form data-form="limit">${chips('cat',list,pre||'week')}${amountField()}
+  <div class="k" style="font-weight:400;line-height:1.45">Həftəlik limit bazar ertəsindən bazar gününə qədər bütün xərcləri sayır, digərləri aylıqdır. Silmək üçün 0 yaz. 80%-ə çatanda və limit keçiləndə Ana səhifədə xəbərdarlıq görünəcək.</div>
   <button class="btn primary">Yadda saxla</button></form>`);
   const inp=body.querySelector('#f-amt');const set=()=>{const v=S.limits[body.querySelector('input[name=cat]:checked').value];inp.value=v?String(v).replace('.',','):''};set();
   body.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener('change',set));
@@ -830,7 +860,6 @@ function settings(){
   ${setRow('period','repeat','var(--accent)','Ayın başlanğıcı',(S.monthStart||1)===1?'Ayın 1-i':'Hər ayın '+S.monthStart+' günü')}
   ${setRow('round','save','var(--save)','Yuvarlaqlaşdırma',S.roundup&&S.roundup.on?'Aktivdir':'Söndürülüb')}
   ${setRow('plans','repeat','var(--debt)','Gələcək ödənişlər','Planlar və kreditlər')}
-  ${setRow('presets','plus','var(--accent)','Sürətli düymələr',S.presets.length?S.presets.length+' düymə':'Yoxdur')}
   ${setRow('quick','home','var(--accent)','Ana səhifə düymələri','4 düyməni özün seç')}
   ${setRow('recurs','repeat','var(--save)','Təkrarlanan ödənişlər',(()=>{const n=S.tx.filter(x=>x.recur).length;return n?n+' aktiv':'Yoxdur'})())}</div>
   <h2>Nüsxə</h2>
@@ -1110,6 +1139,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close()});
+const tbar=document.getElementById('topbar');addEventListener('scroll',()=>tbar.classList.toggle('show',scrollY>56),{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const inp=document.getElementById('f-amt');if(!inp)return;
   const k=b.dataset.k;let v=inp.value;
   if(k==='⌫')v=v.slice(0,-1);else if(k==='='){const n=num(v);v=n?String(n).replace('.',','):''}

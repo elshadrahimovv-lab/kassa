@@ -211,6 +211,11 @@ form{display:flex;flex-direction:column;gap:14px}
 .calc{min-height:18px;font-weight:500;color:var(--muted);margin-top:-6px}
 #app .row{transition:transform .18s ease}
 #app .row.swiping{transition:none}
+.smart .mic{flex:none;width:52px;padding:0;border-radius:14px;background:var(--surface);color:var(--accent);display:grid;place-items:center;box-shadow:var(--shadow)}
+.smart .mic svg{width:24px;height:24px}
+.smart .mic.listening{background:var(--expense);color:#fff;animation:micpulse 1.2s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--expense) 45%, transparent)}50%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.mic.listening{animation:none}}
 /* glass title bar that appears once the page is scrolled */
 #topbar{position:fixed;z-index:25;top:0;left:0;right:0;padding:env(safe-area-inset-top,0px) 16px 0;height:calc(48px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:center;
   background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--hair);
@@ -265,6 +270,7 @@ const ICONS={
   debt:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/>',
   save:'<rect x="4.5" y="7.5" width="15" height="13" rx="3.5"/><path d="M8 3.5h8v4H8zM9 14h6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   up:'<path d="M12 15V4M7 9l5-5 5 5M5 20h14"/>',
@@ -538,7 +544,7 @@ function periodForm(){open(`<h3>Ayın başlanğıcı</h3><div class="k" style="f
 function roundForm(){const r=S.roundup||{};
   open(`<h3>Yuvarlaqlaşdırma</h3><div class="k" style="font-weight:400;line-height:1.45">Hər xərcdə qəpiklər növbəti manata qədər yuvarlaqlaşdırılır və fərq seçdiyin qutuya gedir. Məsələn 4,30 ₼ xərcləyəndə 0,70 ₼ ehtiyata qoyulur.</div>
   ${S.jars.length?`<form data-form="round"><label class="toggle"><input type="checkbox" name="on" ${r.on?'checked':''}>Aktivdir</label>${chips('jar',S.jars.map(j=>({id:j.id,ic:j.ic,n:j.name})),r.jar)}<button class="btn primary">Yadda saxla</button></form>`:'<div class="empty">Əvvəlcə Ehtiyat bölməsində bir qutu yarat.</div>'}`)}
-const SMART_HINT='Məs: “taksi 5”, “bravo 23,5”, “maaş 1500”. Klaviaturadakı 🎤 ilə səslə də demək olar.';
+const SMART_HINT='Mikrofona bas və de: “20 manat taksi”. Kateqoriya və məbləğ özü tapılır.';
 /* home quick buttons (user can choose 4) */
 const QUICK_BASE={in:{l:'Gəlir',act:'add:in',cls:'in',ic:svg('in')},out:{l:'Xərc',act:'add:out',cls:'out',ic:svg('out')},debt:{l:'Borc',act:'add:debt',cls:'dbt',ic:svg('debt')},jarquick:{l:'Ehtiyata qoy',act:'add:jarquick',cls:'sav',ic:svg('save')},balance:{l:'Balans',act:'balance',cls:'in',ic:svg('scale')}};
 function quickDef(k){if(QUICK_BASE[k])return QUICK_BASE[k];
@@ -561,7 +567,7 @@ function guessCat(text,kind){
   return null}
 function remember(note,c){const words=norm(note).split(/\s+/).filter(w=>w.length>2&&!/^\d/.test(w));if(!words.length)return;
   S.memo[words.join(' ')]=c;words.forEach(w=>S.memo[w]=c);const ks=Object.keys(S.memo);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete S.memo[k])}
-const NUMW={sıfır:0,bir:1,iki:2,üç:3,dörd:4,beş:5,altı:6,yeddi:7,səkkiz:8,doqquz:9,on:10,iyirmi:20,otuz:30,qırx:40,əlli:50,altmış:60,yetmiş:70,səksən:80,doxsan:90};
+const NUMW={yirmi:20,kırk:40,elli:50,seksen:80,doksan:90,dört:4,yedi:7,sekiz:8,dokuz:9,sıfır:0,bir:1,iki:2,üç:3,dörd:4,beş:5,altı:6,yeddi:7,səkkiz:8,doqquz:9,on:10,iyirmi:20,otuz:30,qırx:40,əlli:50,altmış:60,yetmiş:70,səksən:80,doxsan:90};
 function parseSmart(text){
   const toks=String(text||'').trim().split(/\s+/).filter(Boolean);let man=null,qep=null,total=0,cur=0,seen=false;const rest=[];
   for(const raw of toks){const w=norm(raw);
@@ -569,7 +575,7 @@ function parseSmart(text){
     if(m){cur+=parseFloat(m[0]);seen=true;continue}
     if(w in NUMW){cur+=NUMW[w];seen=true;continue}
     if(w==='yüz'){cur=(cur||1)*100;seen=true;continue}
-    if(w==='min'){total+=(cur||1)*1000;cur=0;seen=true;continue}
+    if(w==='min'||w==='bin'){total+=(cur||1)*1000;cur=0;seen=true;continue}
     if(w==='yarım'){cur+=0.5;seen=true;continue}
     if(w==='manat'||w==='azn'){man=(man||0)+total+cur;total=0;cur=0;continue}
     if(w==='qəpik'){qep=(qep||0)+total+cur;total=0;cur=0;continue}
@@ -580,6 +586,25 @@ function parseSmart(text){
   if(kind==='in'&&c==='hediyye'&&!/(aldım|gəldi|verdilər|bağışladı)/.test(norm(text))){c=null;kind='out'}
   let note=rest.join(' ').trim();if(c&&norm(note)===norm(cat(kind,c).n))note='';
   return {amt:seen?amt:0,cat:c,kind,note}}
+/* voice: say "20 manat taksi" -> category and amount are found and the record is saved (with undo) */
+let rec=null;
+function setMic(on){const b=document.querySelector('.mic'),i=document.getElementById('f-smart');if(b)b.classList.toggle('listening',on);if(i)i.placeholder=on?'Dinləyirəm…':'20 manat taksi'}
+function voice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,inp=document.getElementById('f-smart');
+  if(!sheet.hidden)close();
+  if(!SR){toast('Səs tanıma burada yoxdur: klaviaturadakı 🎤 ilə de');if(inp)inp.focus();return}
+  if(rec){rec.stop();return}
+  const langs=['az-AZ','tr-TR'];let li=0;
+  const start=()=>{const r=new SR();rec=r;r.lang=langs[li];r.interimResults=true;r.maxAlternatives=1;r.continuous=false;let said='';setMic(true);
+    r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;said=t;if(inp){inp.value=t;smartPreview()}};
+    r.onerror=e=>{if(rec!==r)return;
+      if(e.error==='language-not-supported'&&li<langs.length-1){li++;rec=null;start();return}
+      rec=null;setMic(false);
+      toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'Mikrofona icazə yoxdur: klaviaturadakı 🎤 ilə de':e.error==='no-speech'?'Səs eşidilmədi, yenidən bas':'Səs tanınmadı, yenidən cəhd et')};
+    r.onend=()=>{if(rec!==r)return;rec=null;setMic(false);
+      const f=document.querySelector('form[data-form=smart]');if(said.trim()&&f){if(inp)inp.value=said;f.requestSubmit()}};
+    try{r.start()}catch(err){rec=null;setMic(false);toast('Səs tanıma başlamadı, yenidən bas')}};
+  start()}
 function smartPreview(){const el=document.getElementById('smartPrev'),v=document.getElementById('f-smart').value;
   const sm=parseSMS(v);if(sm){const c=sm.cat?cat(sm.kind,sm.cat):null;el.innerHTML=`Bank SMS-i: ${c?`<b>${c.ic} ${esc(c.n)}</b>`:'kateqoriya <b>seçiləcək</b>'} · <b class="num ${sm.kind==='in'?'in':''}">${fmt(sm.kind==='in'?sm.amt:-sm.amt,true)}</b>${sm.note?' · '+esc(sm.note):''} · ${dLabel(sm.date)}`;return}
   if(!v.trim()){el.innerHTML=SMART_HINT;return}
@@ -608,7 +633,7 @@ function home(){
   <section class="hero"><div class="lbl">İstifadə edilə bilən balans<button class="eye" data-act="hide" aria-label="${hidden()?'Balansı göstər':'Balansı gizlət'}">${svg(hidden()?'eyeoff':'eye')}</button></div><button class="big num pv" data-act="balance" aria-label="Balansı düzəlt">${fmt(T.bal)}</button>
     <button class="sub num" data-act="tab:save">+ Ehtiyatda: <span class="pv">${fmt(T.saved)}</span></button></section>${accRow()}
   <div class="quick" style="grid-template-columns:repeat(${quickKeys().length},1fr)">${quickKeys().map(k=>{const q=quickDef(k);return q?`<button data-act="${q.act}"><span class="ic ${q.cls}">${q.ic}</span>${esc(q.l)}</button>`:''}).join('')}</div>
-  <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="Yaz və ya de: siqaret 6" enterkeyhint="done" aria-label="Sürətli yazmaq"><button>Əlavə et</button></form>
+  <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="20 manat taksi" enterkeyhint="done" aria-label="Sürətli yazmaq"><button type="button" class="mic" data-act="voice" aria-label="Səslə yaz">${svg('mic')}</button><button>Əlavə et</button></form>
   <div class="smart-prev" id="smartPrev">${SMART_HINT}</div>
   ${weekCard()}
   ${outlookCard()}
@@ -1052,6 +1077,7 @@ document.addEventListener('click',e=>{
     case 'jar':jarDetail(b);break;
     case 'limit':limitForm(b);break;
     case 'all':allFeed('', 'all');break;
+    case 'voice':voice();break;
     case 'allk':allFeed('',b);break;
     case 'allq':allFeed(decodeURIComponent(b),'all');break;
     case 'fk':feedK=b;body.querySelectorAll('[data-act^="fk:"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.act==='fk:'+b));drawFeed();break;
@@ -1207,6 +1233,7 @@ document.addEventListener('submit',e=>{
     if(!r.amt){toast('Məbləği də yaz, məs. “taksi 5”');return}
     if(!r.cat){txForm(r.kind,null,{amt:r.amt,note:r.note});return}
     snap();addTx(r.kind,r.amt,r.cat,r.note);save();render();toast(cat(r.kind,r.cat).n+' · '+fmt(r.amt)+' yazıldı',true);return}
+  if(type==='voice'){return}
   if(type==='quick'){const ks=fd.getAll('qk');if(!ks.length){toast('Ən az 1 düymə seç');return}S.quick=ks.slice(0,4);save();close();render();toast('Düymələr yeniləndi');return}
   if(type==='preset'){const a=num(fd.get('amt'));if(!(a>0)){toast('Məbləği yaz');return}
     const v={kind:'out',amt:a,cat:fd.get('cat'),note:(fd.get('note')||'').trim()};
@@ -1267,6 +1294,7 @@ document.addEventListener('submit',e=>{
 try{localStorage.removeItem('kassa.pin')}catch(e){}
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 render();syncThemeColor();
+if(/[?&]voice=1/.test(location.search)){history.replaceState(null,'',location.pathname);open(`<h3>Səslə yaz</h3><div class="k" style="font-weight:400;margin-bottom:16px">Məsələn de: “20 manat taksi”</div><button class="btn primary" style="width:100%" data-act="voice">Danışmağa başla</button>`)}
 })();
 </script>
 <script>

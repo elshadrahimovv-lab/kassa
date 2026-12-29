@@ -208,54 +208,6 @@ form{display:flex;flex-direction:column;gap:14px}
 .calc{min-height:18px;font-weight:500;color:var(--muted);margin-top:-6px}
 #app .row{transition:transform .18s ease}
 #app .row.swiping{transition:none}
-/* home: 8 px grid. Gutter 24 (body 16 + 8). Gaps only 8 / 16 / 24 / 32 / 48. Every tap target at least 48 tall. */
-.hm{padding-inline:8px}
-.hm button{min-height:48px}
-.hm-top{display:flex;justify-content:space-between;align-items:center;height:48px;margin-top:8px}
-.hm-brand{font-size:15px;line-height:24px;font-weight:600;color:var(--muted)}
-.hm-top .avatar{width:48px;height:48px;background:none;color:var(--muted)}
-.hm-hero{margin-top:16px}
-.hm-lbl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:24px;color:var(--muted)}
-.hm-lbl .eye{width:48px;height:48px}
-.hm-bal{display:block;width:100%;text-align:left;font-size:80px;line-height:1.1;font-weight:700;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;color:var(--fg);font-variant-numeric:tabular-nums}
-.hm-bal .dec{font-size:.42em;font-weight:600;letter-spacing:-.01em}
-.hm-sub{width:100%;align-items:center;text-align:left;margin-top:8px}
-.hm-accs{display:grid;margin-top:8px}
-.hm-accs .hm-kv{width:100%;align-items:center;text-align:left}
-.hm-tr{justify-self:start;font-size:14px;line-height:24px;color:var(--accent)}
-.hm-main{display:block;width:100%;height:56px;margin-top:24px;border-radius:16px;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:600}
-.hm-acts{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:8px}
-.hm-acts button{font-size:15px;line-height:24px;color:var(--accent)}
-.hm .sample,.hm .notice{display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;border-radius:0;padding:0;margin:16px 0 0;font-size:14px;line-height:24px}
-.hm .notice>div:first-child{min-width:0}
-.hm .notice b{font-size:15px;line-height:24px;font-weight:500}
-.hm .notice .acts{gap:16px}
-.hm .sample button,.hm .notice .acts button{font-size:14px}
-.hm-sec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
-.hm-row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
-.hm-k{font-size:14px;line-height:24px;color:var(--muted);min-width:0}
-.hm-link{display:inline-flex;align-items:center;flex:none;font-size:14px;line-height:24px;color:var(--accent)}
-.hm-mid{font-size:34px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
-.hm-kvs{display:grid;row-gap:8px;margin-top:16px}
-.hm-kv{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:14px;line-height:24px;color:var(--muted)}
-.hm-kv>span{min-width:0}
-.hm-kv b{flex:none;color:var(--fg);font-weight:500;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.hm-note{font-size:14px;line-height:24px;color:var(--muted);margin-top:8px}
-.hm-alert{font-size:14px;line-height:24px;margin-top:8px}
-.hm .row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0}
-.hm .row .mid{min-width:0}
-.hm .row .t{font-weight:400;font-size:15px;line-height:24px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
-.hm .row .s{margin-top:0;font-size:13px;line-height:16px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
-.hm .row .a{flex:none;font-weight:500;font-size:15px;line-height:24px;text-align:right;font-variant-numeric:tabular-nums}
-.hm .smart{display:flex;gap:8px;margin-top:0}
-.hm .smart input{height:48px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:16px}
-.hm .smart button{background:none;color:var(--accent);padding:0 8px;font-weight:600}
-.hm .smart-prev{min-height:0;margin-top:8px;padding:0;font-size:14px;line-height:24px}
-.hm .smart-prev:empty{display:none}
-.hm .presets{display:flex;gap:8px;margin:16px -24px 0;padding:0 24px;overflow-x:auto}
-.hm .presets button{flex:none;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:24px;font-size:14px;line-height:24px;padding:0 16px}
-.hm .presets button span{color:var(--muted)}
-.hm .empty{padding:16px 0;text-align:left;font-size:14px;line-height:24px}
 .search{width:100%;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:11px 14px;font-size:16px;color:var(--fg);outline:0}
 .search:focus{border-color:var(--accent)}
 .chart{width:100%;height:auto;display:block}
@@ -557,7 +509,7 @@ function periodForm(){open(`<h3>Ayın başlanğıcı</h3><div class="k" style="f
 function roundForm(){const r=S.roundup||{};
   open(`<h3>Yuvarlaqlaşdırma</h3><div class="k" style="font-weight:400;line-height:1.45">Hər xərcdə qəpiklər növbəti manata qədər yuvarlaqlaşdırılır və fərq seçdiyin qutuya gedir. Məsələn 4,30 ₼ xərcləyəndə 0,70 ₼ ehtiyata qoyulur.</div>
   ${S.jars.length?`<form data-form="round"><label class="toggle"><input type="checkbox" name="on" ${r.on?'checked':''}>Aktivdir</label>${chips('jar',S.jars.map(j=>({id:j.id,ic:j.ic,n:j.name})),r.jar)}<button class="btn primary">Yadda saxla</button></form>`:'<div class="empty">Əvvəlcə Ehtiyat bölməsində bir qutu yarat.</div>'}`)}
-const SMART_HINT='';
+const SMART_HINT='Məs: “taksi 5”, “bravo 23,5”, “maaş 1500”. Klaviaturadakı 🎤 ilə səslə də demək olar.';
 /* home quick buttons (user can choose 4) */
 const QUICK_BASE={in:{l:'Gəlir',act:'add:in',cls:'in',ic:svg('in')},out:{l:'Xərc',act:'add:out',cls:'out',ic:svg('out')},debt:{l:'Borc',act:'add:debt',cls:'dbt',ic:svg('debt')},jarquick:{l:'Ehtiyata qoy',act:'add:jarquick',cls:'sav',ic:svg('save')},balance:{l:'Balans',act:'balance',cls:'in',ic:svg('scale')}};
 function quickDef(k){if(QUICK_BASE[k])return QUICK_BASE[k];
@@ -619,50 +571,30 @@ function quickForm(){
   <button class="btn primary">Yadda saxla</button></form>`);
   body.querySelector('form').addEventListener('change',e=>{if(body.querySelectorAll('input[name=qk]:checked').length>4){e.target.checked=false;toast('Ən çox 4 düymə')}})}
 /* screens */
-/* home: one big number (usable balance), one medium (spent this month), everything else small and plain */
 function home(){
-  const T=totals(),P=period(0),ti=sum(monthTx('in',0)),to=sum(monthTx('out',0)),dd=dayDiff(TODAY,P.from)+1,P1=period(-1).from,upTo=k=>monthTx(k,-1).filter(t=>dayDiff(t.date,P1)<dd),li=sum(upTo('in')),lo=sum(upTo('out'));
-  const al=alerts(),f=feed().slice(0,5),keys=quickKeys(),mainKey=keys.includes('out')?'out':keys[0],main=quickDef(mainKey),rest=keys.filter(k=>k!==mainKey).map(quickDef).filter(Boolean);
-  const o=!S.sample&&S.tx.length?outlook():null,y=off(-1),ys=S.tx.filter(t=>t.kind==='out'&&!t.adj&&t.date===y),st=streaks()[0],up=upcoming(off(30)).slice(0,4);
-  const kv=(k,v)=>`<div class="hm-kv"><span>${k}</span><b class="num pv">${v}</b></div>`;
-  const row=x=>`<button class="row" data-act="${x.act}"><span class="mid"><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s)} · ${dLabel(x.date)}</div></span><span class="a num pv">${fmt(x.amt,true)}</span></button>`;
-  const urow=x=>`<button class="row" data-act="${x.act}"><span class="mid"><div class="t">${esc(x.name)}</div><div class="s" ${x.late?'style="color:var(--expense)"':''}>${dLabel(x.date)} · ${esc(x.sub)}</div></span><span class="a num pv">${fmt(x.kind==='in'?x.amt:-x.amt,true)}</span></button>`;
-  return `<div class="hm">
-  <div class="hm-top"><span class="hm-brand">Kassa</span><button class="avatar" data-act="settings" aria-label="Ayarlar">${svg('gear')}</button></div>
-  <section class="hm-hero">
-    <div class="hm-lbl">İstifadə edilə bilən balans<button class="eye" data-act="hide" aria-label="${hidden()?'Balansı göstər':'Balansı gizlət'}">${svg(hidden()?'eyeoff':'eye')}</button></div>
-    <button class="hm-bal num pv fit" data-act="balance" aria-label="Balansı düzəlt">${bigAmt(T.bal)}</button>
-    <button class="hm-kv hm-sub" data-act="tab:save"><span>Ehtiyatda</span><b class="num pv">${fmt(T.saved)}</b></button>
-    ${accounts().length?`<div class="hm-accs">${accounts().map(a=>`<button class="hm-kv" data-act="acc:${a.id}"><span>${esc(a.name)}</span><b class="num pv">${fmt(accBal(a.id))}</b></button>`).join('')}<button class="hm-tr" data-act="transfer">Köçürmə</button></div>`:''}
-  </section>
-  <button class="hm-main" data-act="${main.act}">${mainKey==='out'?'Xərc əlavə et':esc(main.l)}</button>
-  ${rest.length?`<div class="hm-acts">${rest.map(q=>`<button data-act="${q.act}">${esc(q.l)}</button>`).join('')}</div>`:''}
+  const T=totals();const ti=sum(monthTx('in',0)),to=sum(monthTx('out',0)),dd=dayDiff(TODAY,period(0).from)+1,P1=period(-1).from,upTo=k=>monthTx(k,-1).filter(t=>dayDiff(t.date,P1)<dd),li=sum(upTo('in')),lo=sum(upTo('out'));
+  const mx=Math.max(ti,to,li,lo,1);const al=alerts();const f=feed().slice(0,5);
+  return `<div class="top"><div class="brand">Kassa</div><button class="avatar" data-act="settings" aria-label="Ayarlar">${svg('gear')}</button></div>
   ${S.sample&&sampleFind().count?`<div class="sample"><span>Nümunə məlumatlar var</span><button data-act="samples">Nümunələri sil</button></div>`:''}${notices()}
-  <section class="hm-sec">
-    <div class="hm-row"><span class="hm-k">Bu ay xərc · ${P.label}</span><button class="hm-link" data-act="report">Hesabat</button></div>
-    <div class="hm-mid num pv fit">${fmt(-to)}</div>
-    <div class="hm-kvs">${kv('Gəlir',fmt(ti,true))}${kv(`Bu ay, ${dd} gün`,fmt(ti-to,true))}${kv(`Keçən ay, ilk ${dd} gün`,fmt(li-lo,true))}</div>
-    ${o?`<div class="hm-kvs">${kv(`Bu gün xərcləyə bilərsən · ${o.left} gün qalıb`,fmt(o.safe))}${kv('Dövrün sonunda','≈ '+fmt(o.forecast))}${kv('Gündə orta xərc',fmt(o.avg))}</div>`:''}
-    ${ys.length?`<div class="hm-kvs">${kv(`Dünən: ${ys.length} xərc`,fmt(sum(ys)))}</div>`:''}
-    ${st?`<div class="hm-note">${st.d} gündür ${esc(cat('out',st.c).n)} xərci yoxdur</div>`:''}
-  </section>
-  <section class="hm-sec">
-    <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="Sürətli yaz: taksi 5" enterkeyhint="done" aria-label="Sürətli yazmaq"><button>Əlavə et</button></form>
-    <div class="smart-prev" id="smartPrev">${SMART_HINT}</div>
-    <div class="presets">${S.presets.map(p=>{const c=cat(p.kind,p.cat);return `<button data-act="preset:${p.id}">${esc(p.note||c.n)} <span class="num pv">${fmt(p.amt)}</span></button>`}).join('')}<button class="add" data-act="newpreset">Sürətli düymə</button></div>
-  </section>
-  ${up.length?`<section class="hm-sec"><div class="hm-row"><span class="hm-k">Yaxın ödənişlər</span><button class="hm-link" data-act="plans">Hamısı</button></div>${up.map(urow).join('')}</section>`:''}
-  ${al.length?`<section class="hm-sec"><div class="hm-row"><span class="hm-k">Diqqət</span></div>${al.map(x=>`<div class="hm-alert" style="${x.c==='var(--expense)'?'color:var(--expense)':''}">${x.t}</div>`).join('')}</section>`:''}
-  <section class="hm-sec"><div class="hm-row"><span class="hm-k">Son əməliyyatlar</span>${f.length?'<button class="hm-link" data-act="all">Hamısı</button>':''}</div>
-  ${f.length?f.map(row).join(''):'<div class="empty">Hələ əməliyyat yoxdur. “Xərc əlavə et” ilə başla.</div>'}</section>
-  </div>`;
+  <section class="hero"><div class="lbl">İstifadə edilə bilən balans<button class="eye" data-act="hide" aria-label="${hidden()?'Balansı göstər':'Balansı gizlət'}">${svg(hidden()?'eyeoff':'eye')}</button></div><button class="big num pv" data-act="balance" aria-label="Balansı düzəlt">${fmt(T.bal)}</button>
+    <button class="sub num" data-act="tab:save">+ Ehtiyatda: <span class="pv">${fmt(T.saved)}</span></button></section>${accRow()}
+  <div class="quick">${quickKeys().map(k=>{const q=quickDef(k);return q?`<button data-act="${q.act}"><span class="ic ${q.cls}">${q.ic}</span>${esc(q.l)}</button>`:''}).join('')}</div>
+  <form class="smart" data-form="smart" autocomplete="off"><input id="f-smart" name="q" placeholder="Yaz və ya de: siqaret 6" enterkeyhint="done" aria-label="Sürətli yazmaq"><button>Əlavə et</button></form>
+  <div class="smart-prev" id="smartPrev">${SMART_HINT}</div>
+  <div class="presets">${S.presets.map(p=>{const c=cat(p.kind,p.cat);return `<button data-act="preset:${p.id}">${c.ic} ${esc(p.note||c.n)} <span class="num" style="color:var(--muted)">${fmt(p.amt)}</span></button>`}).join('')}<button class="add" data-act="newpreset">＋ Sürətli düymə</button></div>
+  ${outlookCard()}
+  <div class="sec"><div class="headrow"><h2>Bu ay · ${period(0).label}</h2><button class="linkbtn" data-act="report">Hesabat</button></div>
+  <div class="card"><div class="split"><div><div class="k">Gəlir</div><div class="v in num pv">${fmt(ti,true)}</div></div><div><div class="k">Xərc</div><div class="v out num pv">${fmt(-to)}</div></div></div>
+    <div class="cmp">
+      <div class="cmp-row"><span>Bu ay<small>${dd} gün</small></span><div style="display:grid;gap:3px"><div class="track"><div class="fill" style="width:${ti/mx*100}%;background:var(--income)"></div></div><div class="track"><div class="fill" style="width:${to/mx*100}%;background:var(--expense)"></div></div></div><span class="val num pv">${fmt(ti-to,true)}</span></div>
+      <div class="cmp-row"><span>Keçən ay<small>ilk ${dd} gün</small></span><div style="display:grid;gap:3px"><div class="track"><div class="fill" style="width:${li/mx*100}%;background:var(--income);opacity:.5"></div></div><div class="track"><div class="fill" style="width:${lo/mx*100}%;background:var(--expense);opacity:.5"></div></div></div><span class="val num pv">${fmt(li-lo,true)}</span></div>
+    </div></div></div>
+  ${upcomingCard()}
+  ${al.length?`<div class="sec"><div class="headrow"><h2>Diqqət</h2></div><div class="stack">${al.map(x=>`<div class="alert"><span class="dot" style="background:${x.c}"></span><span>${x.t}</span></div>`).join('')}</div></div>`:''}
+  <div class="sec"><div class="headrow"><h2>Son əməliyyatlar</h2>${f.length?'<button class="linkbtn" data-act="all">Hamısı</button>':''}</div>
+  <div class="card" style="padding-block:4px">${f.length?f.map(rowHTML).join(''):'<div class="empty">Hələ əməliyyat yoxdur. Yuxarıdakı düymələrlə ilk gəliri və ya xərci əlavə et.</div>'}</div></div>`;
 }
-/* whole manats at full size, the kopeks and the sign of the currency smaller beside them */
-function bigAmt(n){const t=fmt(n),m=t.match(/^(.*?)(,\d{2})?(\u00A0₼)$/);return m?`${esc(m[1])}<span class="dec">${m[2]||''}${m[3]}</span>`:esc(t)}
-/* the longest value still fits on one line: shrink only when it would overflow */
-function fitText(){document.querySelectorAll('#app .fit').forEach(el=>{el.style.fontSize='';let sz=parseFloat(getComputedStyle(el).fontSize);const min=sz*0.35;
-  while(el.scrollWidth>el.clientWidth+1&&sz>min){sz-=2;el.style.fontSize=sz+'px'}})}
-window.addEventListener('resize',()=>fitText());
+
 function donut(parts,total){
   const r=54,C=2*Math.PI*r;let o=0;
   const segs=parts.map(p=>{const len=p.v/total*C;const s=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${p.c}" stroke-width="18" stroke-dasharray="${Math.max(len-(parts.length>1?2:0),.1)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 70 70)"/>`;o+=len;return s}).join('');
@@ -739,7 +671,6 @@ function render(){
   const fab=document.getElementById('fab');
   const fb=tab==='debt'&&debtDir==='loan'?['newloan','Kredit']:FAB[tab];
   if(fb){fab.hidden=false;fab.dataset.act=fb[0];fab.innerHTML=svg('plus')+fb[1]}else fab.hidden=true;
-  fitText();
 }
 
 /* sheets */
